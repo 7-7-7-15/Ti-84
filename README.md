@@ -1,18 +1,29 @@
 # TI-84 Plus monochrome arcade
 
-Native TI-BASIC game listings for the original monochrome TI-84 Plus. These are source listings, not `.8xp` binaries: create each program in the calculator's program editor (or TI Connect CE's program editor), enter the TI commands as tokens, then send the saved programs to the calculator.
+This repository contains four separate TI-BASIC programs for the original monochrome TI-84 Plus:
 
-## Games
+| Program name on calculator | File | Purpose |
+|---|---|---|
+| `ARCADE` | `ARCADE.txt` | Launcher menu |
+| `TICTACTO` | `TICTACTO.txt` | Two-player Tic-Tac-Toe |
+| `GAME2048` | `GAME2048.txt` | 2048 |
+| `PACMAN` | `PACMAN.txt` | A compact Pac-Man-style maze game |
 
-- `TICTACTOE.txt` — two-player tic-tac-toe. Move the cursor with the arrow keys and press ENTER to place a mark.
-- `GAME2048.txt` — playable 2048 with arrow-key movement, merging, random tiles, and game-over detection.
-- `PACMAN.txt` — a compact tile-based Pac-Man-style maze. Arrow keys move; the ghost takes a random step after each valid move. CLEAR exits.
+Program names must be at most 8 characters. `TICTACTO` is intentionally shortened from Tic-Tac-Toe. The launcher calls the other three programs by name; send all four programs to the calculator. After a game ends, it returns to the launcher.
 
-## Entering the listings
+## About testing
 
-1. On the calculator, press `PRGM` → `NEW`, then give the program the name shown in the file (names are limited to 8 characters).
-2. Enter each statement as its own program line. Use the calculator's menus for command tokens such as `If`, `Then`, `End`, `For(`, `Output(`, `getKey`, `randInt(`, `sub(`, and the store arrow `→`.
-3. The displayed source uses common TI-BASIC spellings for readability. On-calc token insertion is the reliable way to enter commands; do not type command names as ordinary text.
-4. Save and run the program from `PRGM`.
+These are hand-reviewed TI-BASIC listings, not calculator-tested `.8xp` binaries. The source format alone cannot guarantee successful conversion or runtime behavior. Convert each listing with a TI-BASIC-aware tool that targets the TI-83+/84+ monochrome family, then test on an emulator or calculator. If a converter reports syntax errors, enter the command using the calculator's token menus and verify the exact token spelling.
 
-The games use the standard arrow-key `getKey` codes (left 24, up 25, right 26, down 34), ENTER 105, and CLEAR 45. The Pac-Man game is deliberately text/tile based to fit the 96×64 monochrome display and keep it practical in TI-BASIC.
+## Controls
+
+- **Launcher:** choose a game from the menu.
+- **Tic-Tac-Toe:** arrows move the cursor; ENTER places the current player's mark. Two players share the calculator.
+- **2048:** arrows move/merge tiles; CLEAR returns to the launcher. Each valid move creates a tile.
+- **Pac-Man:** arrows move; CLEAR returns to the launcher. The ghost moves randomly after each valid player move.
+
+The programs use TI-84 `getKey` codes: left 24, up 25, right 26, down 34, ENTER 105, CLEAR 45.
+
+## Creating and transferring programs
+
+Each file is a source listing, not a `.8xp` binary. Program names on the calculator are limited to 8 characters. Use a TI-BASIC-aware editor/converter to produce one `.8xp` per program, then transfer each `.8xp` using software compatible with the original monochrome TI-84 Plus. The calculator does not behave like a USB flash drive.

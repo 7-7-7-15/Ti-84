@@ -1,0 +1,17 @@
+Lbl A
+ClrHome
+Menu("TI ARCADE","Tic Tac Toe",T,"2048",G,"Pac-Man",P,"Quit",Q)
+
+Lbl T
+prgmTICTACTO
+Goto A
+
+Lbl G
+prgmGAME2048
+Goto A
+
+Lbl P
+prgmPACMAN
+Goto A
+
+Lbl Q

@@ -1,22 +1,48 @@
 Lbl A
-ClrHome
 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}→L1
 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}→L2
 {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}→L3
-randInt(1,16)→R
-2→L1(R)
-Lbl S
-randInt(1,16)→R
-If L1(R)≠0
+0→F
 Goto S
-2→L1(R)
+
+Lbl S
+0→E
+For(I,1,16)
+If L1(I)=0
+E+1→E
+End
+If E>0
+Then
+randInt(1,E)→R
+0→Q
+For(I,1,16)
+If L1(I)=0
+Then
+Q+1→Q
+If Q=R
+Then
+randInt(1,10)→T
+If T=1
+4→L1(I)
+If T≠1
+2→L1(I)
+End
+End
+End
+End
+If F=0
+Then
+1→F
+Goto S
+End
+Goto B
 
 Lbl B
 ClrHome
 Output(1,1,"2048  ARROWS")
 For(I,1,16)
 If L1(I)>0
-Output(2+int((I-1)/4),1+4(I-1-4int((I-1)/4)),L1(I))
+Output(2+int((I-1)/4),1+4remainder(I-1,4),L1(I))
 End
 Output(7,1,"JOIN EQUAL TILES")
 Output(8,1,"CLEAR=QUIT")
@@ -59,14 +85,17 @@ N+1→N
 V→L2(N)
 End
 End
-For(P,1,3)
+1→P
+While P<4
 If L2(P)>0 and L2(P)=L2(P+1)
 Then
 2L2(P)→L2(P)
 L2(P+2)→L2(P+1)
 L2(P+3)→L2(P+2)
 0→L2(P+3)
+P+1→P
 End
+P+1→P
 End
 For(Q,1,3)
 For(P,1,3)
@@ -90,49 +119,30 @@ If D=4
 L2(P)→L1(J)
 End
 End
-0→S
+End
+0→M
 For(I,1,16)
 If L1(I)≠L3(I)
-1→S
+1→M
 End
-If S=1
+If M=1
 Then
-0→E
-For(I,1,16)
-If L1(I)=0
-E+1→E
-End
-If E>0
-Then
-randInt(1,E)→R
-0→Q
-For(I,1,16)
-If L1(I)=0
-Then
-Q+1→Q
-If Q=R
-Then
-If randInt(1,10)=1
-4→L1(I)
-If randInt(1,10)≠1
-2→L1(I)
-End
-End
-End
-End
-End
+2→F
+Goto S
 End
 0→M
 For(I,1,16)
 If L1(I)=0
 1→M
 If L1(I)≥2048
-Goto V
+2→M
 If I≤12 and L1(I)=L1(I+4)
 1→M
-If I-4int((I-1)/4)<4 and L1(I)=L1(I+1)
+If remainder(I-1,4)<3 and L1(I)=L1(I+1)
 1→M
 End
+If M=2
+Goto V
 If M=0
 Goto Z
 Goto B
@@ -145,8 +155,7 @@ Goto B
 
 Lbl Z
 ClrHome
-Output(3,4,"NO MORE MOVES")
+Output(3,3,"NO MORE MOVES")
 Pause
 
 Lbl Q
-Stop
