@@ -1,0 +1,172 @@
+Lbl A
+ClrHome
+"############"→Str1
+"#....#.....#"→Str2
+"#.#..#.#.#.#"→Str3
+"#.#........#"→Str4
+"#...##.....#"→Str5
+"#..........#"→Str6
+"############"→Str7
+84→dim(L1)
+0→D
+For(R,1,7)
+For(C,1,12)
+(R-1)*12+C→I
+If R=1 or R=7
+1→L1(I)
+If R=2
+Then
+If sub(Str2,C,1)="#"
+1→L1(I)
+If sub(Str2,C,1)="."
+Then
+2→L1(I)
+D+1→D
+End
+End
+If R=3
+Then
+If sub(Str3,C,1)="#"
+1→L1(I)
+If sub(Str3,C,1)="."
+Then
+2→L1(I)
+D+1→D
+End
+End
+If R=4
+Then
+If sub(Str4,C,1)="#"
+1→L1(I)
+If sub(Str4,C,1)="."
+Then
+2→L1(I)
+D+1→D
+End
+End
+If R=5
+Then
+If sub(Str5,C,1)="#"
+1→L1(I)
+If sub(Str5,C,1)="."
+Then
+2→L1(I)
+D+1→D
+End
+End
+If R=6
+Then
+If sub(Str6,C,1)="#"
+1→L1(I)
+If sub(Str6,C,1)="."
+Then
+2→L1(I)
+D+1→D
+End
+End
+End
+End
+14→P
+23→G
+If L1(P)=2
+D-1→D
+0→L1(P)
+If L1(G)=2
+D-1→D
+0→L1(G)
+
+Lbl B
+ClrHome
+For(R,1,7)
+For(C,1,12)
+(R-1)*12+C→I
+If I=P
+Output(R,C,"C")
+If I=G
+Output(R,C,"G")
+If I≠P and I≠G and L1(I)=1
+Output(R,C,"#")
+If I≠P and I≠G and L1(I)=2
+Output(R,C,".")
+If I≠P and I≠G and L1(I)=0
+Output(R,C," ")
+End
+End
+Output(8,1,"DOTS:")
+Output(8,7,D)
+Output(8,10,"CLR")
+0→K
+While K=0
+getKey→K
+End
+If K=45
+Goto Q
+P→J
+int((P-1)/12)+1→R
+P-12int((P-1)/12)→C
+0→A
+If K=24 and C>1
+Then
+P-1→J
+1→A
+End
+If K=26 and C<12
+Then
+P+1→J
+1→A
+End
+If K=25 and R>1
+Then
+P-12→J
+1→A
+End
+If K=34 and R<7
+Then
+P+12→J
+1→A
+End
+If A=1 and L1(J)≠1
+Then
+J→P
+If L1(P)=2
+Then
+0→L1(P)
+D-1→D
+End
+End
+If P=G
+Goto W
+If D=0
+Goto V
+int((G-1)/12)+1→R
+G-12int((G-1)/12)→C
+G→J
+randInt(1,4)→A
+If A=1 and C>1
+G-1→J
+If A=2 and C<12
+G+1→J
+If A=3 and R>1
+G-12→J
+If A=4 and R<7
+G+12→J
+If L1(J)≠1
+J→G
+If P=G
+Goto W
+Goto B
+
+Lbl V
+ClrHome
+Output(3,4,"MAZE CLEARED!")
+Pause
+Goto A
+
+Lbl W
+ClrHome
+Output(3,5,"CAUGHT!")
+Pause
+Goto A
+
+Lbl Q
+Stop
